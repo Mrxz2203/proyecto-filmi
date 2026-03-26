@@ -1,0 +1,58 @@
+<nav class="bw-nav">
+  <div class="bw-logo">
+    <img src="Icon.png" alt="Filmi Logo" class="bw-logo-img" />
+    <div>
+      <span class="bw-logo-text">Filmi</span>
+      <span class="bw-logo-sub">Bollywood Music</span>
+    </div>
+  </div>
+
+  <div class="bw-nav-links">
+    <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{exact:true}">Inicio</a>
+    <a routerLink="/songs" routerLinkActive="on">Canciones</a>
+    <a routerLink="/favorites" routerLinkActive="on">Favoritos</a>
+  </div>
+
+  <div class="bw-nav-right">
+    @if (auth.isLoggedIn()) {
+      <div class="user-menu" (clickOutside)="closeDropdown()">
+
+        <!-- Icono con inicial -->
+        <button class="user-avatar" (click)="toggleDropdown()">
+          {{ getInitial() }}
+        </button>
+
+        <!-- Dropdown -->
+        @if (dropdownOpen()) {
+          <div class="user-dropdown">
+
+            <div class="dropdown-header">
+              <div class="dropdown-avatar">{{ getInitial() }}</div>
+              <div>
+                <p class="dropdown-name">{{ auth.currentUser()?.name }}</p>
+                <p class="dropdown-email">{{ auth.currentUser()?.email }}</p>
+              </div>
+            </div>
+
+            <div class="dropdown-divider"></div>
+
+            <a routerLink="/profile" class="dropdown-item" (click)="closeDropdown()">
+              <span class="dropdown-item-icon">👤</span>
+              Ver perfil
+            </a>
+
+            <button class="dropdown-item logout" (click)="logout()">
+              <span class="dropdown-item-icon">🚪</span>
+              Cerrar sesión
+            </button>
+
+          </div>
+        }
+
+      </div>
+    } @else {
+      <button class="bw-btn-o" routerLink="/login">Iniciar sesión</button>
+      <button class="bw-btn-f" routerLink="/register">Registrarse</button>
+    }
+  </div>
+</nav>

@@ -1,0 +1,11 @@
+
+{
+  "/api": {
+    "_comment": "Esta api funciona como un proxy, es el que reemplaza al localhost llamando los datos de la api para el buscador en el web",
+    "target": "https://saavn.dev",
+    "changeOrigin": true,
+    "secure": false
+  }
+}
+
+

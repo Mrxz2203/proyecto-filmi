@@ -1,0 +1,79 @@
+<div class="profile-page">
+
+  <!-- Mandala fondo -->
+  <svg class="profile-mandala" width="500" height="500" viewBox="0 0 340 340">
+    <circle cx="170" cy="170" r="165" stroke="#f5a623" stroke-width="0.5" fill="none"/>
+    <circle cx="170" cy="170" r="120" stroke="#f5a623" stroke-width="0.5" fill="none"/>
+    <circle cx="170" cy="170" r="75"  stroke="#f5a623" stroke-width="0.5" fill="none"/>
+    <line x1="170" y1="5"   x2="170" y2="335" stroke="#f5a623" stroke-width="0.3"/>
+    <line x1="5"   y1="170" x2="335" y2="170" stroke="#f5a623" stroke-width="0.3"/>
+    <line x1="50"  y1="50"  x2="290" y2="290" stroke="#f5a623" stroke-width="0.3"/>
+    <line x1="290" y1="50"  x2="50"  y2="290" stroke="#f5a623" stroke-width="0.3"/>
+  </svg>
+
+  <div class="profile-card">
+
+    <!-- Avatar -->
+    <div class="profile-avatar">{{ getInitial() }}</div>
+
+    <!-- Nombre y email -->
+    <h1 class="profile-name">{{ auth.currentUser()?.name }}</h1>
+    <p class="profile-email">{{ auth.currentUser()?.email }}</p>
+
+    <div class="profile-divider"></div>
+
+    <!-- Stats -->
+    <div class="profile-stats">
+      <div class="stat-item">
+        <span class="stat-num">{{ favoritesCount() }}</span>
+        <span class="stat-label">Favoritos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">🎵</span>
+        <span class="stat-label">Bollywood Fan</span>
+      </div>
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <!-- Info -->
+    <div class="profile-info">
+
+      <div class="info-row">
+        <span class="info-label">Nombre completo</span>
+        <span class="info-value">{{ auth.currentUser()?.name }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Correo electrónico</span>
+        <span class="info-value">{{ auth.currentUser()?.email }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Miembro desde</span>
+        <span class="info-value">{{ memberSince() }}</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Canciones favoritas</span>
+        <span class="info-value">{{ favoritesCount() }} canciones</span>
+      </div>
+
+    </div>
+
+    <div class="profile-divider"></div>
+
+    <!-- Botones -->
+    <div class="profile-actions">
+      <a routerLink="/favorites" class="btn-favorites">
+        ❤️ Ver mis favoritos
+      </a>
+      <a routerLink="/songs" class="btn-songs">
+        🎵 Explorar canciones
+      </a>
+    </div>
+
+  </div>
+
+</div>

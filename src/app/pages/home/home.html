@@ -1,0 +1,151 @@
+<div class="bw">
+
+  <!-- HERO -->
+  <div class="bw-hero">
+    <div class="bw-hero-l">
+      <div class="bw-pill">
+        <svg width="10" height="10" viewBox="0 0 10 10">
+          <polygon points="5,0.5 6.2,3.8 9.8,3.8 7,5.9 8,9.2 5,7.2 2,9.2 3,5.9 0.2,3.8 3.8,3.8" fill="#f5a623"/>
+        </svg>
+        Música de Bollywood
+      </div>
+
+      <h1 class="bw-title">
+        El alma de<br>
+        <span class="bw-title-accent">Bollywood</span><br>
+        en tu pantalla
+      </h1>
+      <span class="bw-title-hindi">बॉलीवुड संगीत</span>
+
+      <p class="bw-sub">
+        Descubre las canciones más icónicas del cine indio. Desde románticas
+        clásicas hasta los éxitos de hoy. Escucha, explora y guarda tus favoritas.
+      </p>
+
+      <div class="bw-ctas">
+        <button class="bw-cta1" routerLink="/songs">Explorar canciones</button>
+        <button class="bw-cta2">¿Qué es Bollywood?</button>
+      </div>
+
+      <div class="bw-stats">
+        <div>
+          <div class="bw-sn">300+</div>
+          <div class="bw-sl">Canciones</div>
+        </div>
+        <div>
+          <div class="bw-sn">50+</div>
+          <div class="bw-sl">Películas</div>
+        </div>
+        <div>
+          <div class="bw-sn">6</div>
+          <div class="bw-sl">Décadas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO RIGHT -->
+    <div class="bw-hero-r">
+      <svg class="bw-mandala-bg" width="340" height="340" viewBox="0 0 340 340">
+        <circle cx="170" cy="170" r="165" stroke="#f5a623" stroke-width="0.5" fill="none"/>
+        <circle cx="170" cy="170" r="120" stroke="#f5a623" stroke-width="0.5" fill="none"/>
+        <circle cx="170" cy="170" r="75"  stroke="#f5a623" stroke-width="0.5" fill="none"/>
+        <line x1="170" y1="5"   x2="170" y2="335" stroke="#f5a623" stroke-width="0.3"/>
+        <line x1="5"   y1="170" x2="335" y2="170" stroke="#f5a623" stroke-width="0.3"/>
+        <line x1="50"  y1="50"  x2="290" y2="290" stroke="#f5a623" stroke-width="0.3"/>
+        <line x1="290" y1="50"  x2="50"  y2="290" stroke="#f5a623" stroke-width="0.3"/>
+      </svg>
+      <div class="bw-img-placeholder">
+       <div class="bw-hero-r">
+  <svg class="bw-mandala-bg" width="340" height="340" viewBox="0 0 340 340">
+    <circle cx="170" cy="170" r="165" stroke="#f5a623" stroke-width="0.5" fill="none"/>
+    <circle cx="170" cy="170" r="120" stroke="#f5a623" stroke-width="0.5" fill="none"/>
+    <circle cx="170" cy="170" r="75"  stroke="#f5a623" stroke-width="0.5" fill="none"/>
+    <line x1="170" y1="5"   x2="170" y2="335" stroke="#f5a623" stroke-width="0.3"/>
+    <line x1="5"   y1="170" x2="335" y2="170" stroke="#f5a623" stroke-width="0.3"/>
+    <line x1="50"  y1="50"  x2="290" y2="290" stroke="#f5a623" stroke-width="0.3"/>
+    <line x1="290" y1="50"  x2="50"  y2="290" stroke="#f5a623" stroke-width="0.3"/>
+  </svg>
+  <img src="couple.png" alt="Bollywood" class="bw-hero-img" />
+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="bw-tools">
+    <div class="bw-tools-lbl">Herramientas principales</div>
+    <div class="bw-grid">
+      @for (tool of tools; track tool.title) {
+        <div class="bw-card" [routerLink]="tool.route">
+          <div class="bw-ci" [style.background]="tool.color">
+            @if (tool.icon === 'list') {
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <rect x="2" y="3.5" width="14" height="2" rx="1" [attr.fill]="tool.iconColor"/>
+                <rect x="2" y="8"   width="10" height="2" rx="1" [attr.fill]="tool.iconColor"/>
+                <rect x="2" y="12.5" width="12" height="2" rx="1" [attr.fill]="tool.iconColor"/>
+              </svg>
+            }
+            @if (tool.icon === 'heart') {
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M9 15s-6-4.35-6-8.5A4 4 0 0 1 9 4.17 4 4 0 0 1 15 6.5C15 10.65 9 15 9 15z" [attr.fill]="tool.iconColor"/>
+              </svg>
+            }
+            @if (tool.icon === 'play') {
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="9" r="6.5" stroke="#2ecc71" stroke-width="1" fill="none"/>
+                <polygon points="7.2,6 13,9 7.2,12" fill="#2ecc71"/>
+              </svg>
+            }
+            @if (tool.icon === 'user') {
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <circle cx="9" cy="7" r="3.5" stroke="#9b59b6" stroke-width="1" fill="none"/>
+                <path d="M3 16c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#9b59b6" stroke-width="1" fill="none"/>
+              </svg>
+            }
+          </div>
+          <div class="bw-ct">{{ tool.title }}</div>
+          <div class="bw-cd">{{ tool.desc }}</div>
+          <span class="bw-cu">Usar →</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="bw-footer">
+    <div class="bw-footer-inner">
+      <div class="bw-footer-logo">
+        <div class="bw-footer-logo-mark">
+          <svg width="20" height="20" viewBox="0 0 20 20">
+            <polygon points="10,1 12.2,7.2 19,7.2 13.4,11.4 15.6,17.6 10,13.4 4.4,17.6 6.6,11.4 1,7.2 7.8,7.2" fill="#f5a623"/>
+          </svg>
+        </div>
+        <span class="bw-footer-name">Filmi</span>
+      </div>
+
+      <div class="bw-footer-version">Versión 1.0</div>
+
+      <p class="bw-footer-desc">
+        Esta aplicación fue desarrollada para explorar y disfrutar la música del cine de
+        <strong class="gold">Bollywood</strong>. Busca tus canciones favoritas, escúchalas y guárdalas.
+      </p>
+
+      <div class="bw-footer-tags-lbl">Más buscados</div>
+      <div class="bw-tags">
+        @for (g of genres; track g) {
+          <span class="bw-tag">{{ g }}</span>
+        }
+      </div>
+
+      <button class="bw-footer-btn" routerLink="/songs">
+        <svg width="14" height="14" viewBox="0 0 14 14">
+          <polygon points="3,1 11,7 3,13" fill="#1a0a00"/>
+        </svg>
+        ¡Explorar canciones ahora!
+      </button>
+
+      <div class="bw-footer-copy">© 2025 Filmi · Bollywood Music App · Hecho con ♪</div>
+    </div>
+  </div>
+
+</div>

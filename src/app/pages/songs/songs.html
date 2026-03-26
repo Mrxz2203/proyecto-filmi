@@ -1,0 +1,134 @@
+<div class="songs-page">
+
+  <!-- Header -->
+  <div class="songs-header">
+    <div class="songs-header-left">
+      <h1 class="songs-title">Canciones <span class="gold">Bollywood</span></h1>
+      <p class="songs-subtitle">Explora los mejores hits del cine indio</p>
+    </div>
+    <div class="search-bar">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="search()"
+        placeholder="Buscar canción, artista..."
+        class="search-input"
+      />
+      <button class="search-btn" (click)="search()">🔍</button>
+    </div>
+  </div>
+
+  <!-- Filtros rápidos -->
+  <div class="quick-filters">
+    @for (q of quickSearches; track q.query) {
+      <button
+        class="filter-chip"
+        [class.active]="activeFilter === q.query"
+        (click)="quickSearch(q.query)"
+      >
+        {{ q.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="songs-grid">
+      @for (i of [1,2,3,4,5,6,7,8,9,10,11,12]; track i) {
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-text"></div>
+          <div class="skeleton-text short"></div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error() && !loading()) {
+    <div class="state-box">
+      <p>😔 No se pudieron cargar las canciones.</p>
+      <button class="retry-btn" (click)="loadSongs()">Reintentar</button>
+    </div>
+  }
+
+  <!-- Grid de canciones -->
+  @if (!loading() && !error()) {
+    @if (songs().length === 0) {
+      <div class="state-box">
+        <p>🎵 No se encontraron resultados para <strong>"{{ activeFilter }}"</strong></p>
+      </div>
+    } @else {
+      <div class="songs-grid">
+        @for (song of songs(); track song.id) {
+          <div class="song-card" [routerLink]="['/songs', song.id]">
+
+            <div class="card-image">
+              <img
+                [src]="songsService.getImageUrl(song)"
+                [alt]="song.name"
+                (error)="onImgError($event)"
+              />
+              <div class="card-overlay">
+                <div class="play-btn">▶</div>
+              </div>
+            </div>
+
+            <div class="card-info">
+              <h3 class="song-name">{{ song.name }}</h3>
+              <p class="song-artist">{{ songsService.getArtistName(song) }}</p>
+             <p class="song-meta">{{ song.albumName }} · {{ song.year }}</p>
+            </div>
+
+            <div class="card-footer" (click)="$event.stopPropagation()">
+  <span class="song-duration">{{ songsService.formatDuration(song.duration) }}</span>
+  <a [href]="songsService.getYouTubeUrl(song)"
+     target="_blank"
+     class="yt-btn"
+     title="Ver en YouTube"
+     (click)="$event.stopPropagation()">▶ YouTube</a>
+</div>
+
+          </div>
+        }
+      </div>
+
+      <!-- Paginación -->
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <button
+            class="page-btn"
+            [disabled]="currentPage() === 1"
+            (click)="goToPage(currentPage() - 1)"
+          >
+            ‹ Anterior
+          </button>
+
+          <div class="page-numbers">
+            @for (p of getPages(); track p) {
+              <button
+                class="page-num"
+                [class.active]="p === currentPage()"
+                [class.ellipsis]="p === -1"
+                [disabled]="p === -1"
+                (click)="p !== -1 && goToPage(p)"
+              >
+                {{ p === -1 ? '...' : p }}
+              </button>
+            }
+          </div>
+
+          <button
+            class="page-btn"
+            [disabled]="currentPage() === totalPages()"
+            (click)="goToPage(currentPage() + 1)"
+          >
+            Siguiente ›
+          </button>
+        </div>
+      }
+
+    }
+  }
+
+</div>
