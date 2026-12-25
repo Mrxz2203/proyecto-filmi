@@ -22,12 +22,12 @@ export class SongsComponent implements OnInit {
   readonly LIMIT = 12;
 
   quickSearches = [
-    { label: '🎤 Arijit Singh',    query: 'arijit singh'   },
-    { label: '🎵 Bollywood Hits',  query: 'bollywood hits' },
-    { label: '💃 Shreya Ghoshal',  query: 'shreya ghoshal' },
-    { label: '🎶 Atif Aslam',      query: 'atif aslam'     },
-    { label: '🎼 AR Rahman',       query: 'ar rahman'      },
-    { label: '❤️ Romantic',        query: 'romantic hindi' }
+    { label: ' Arijit Singh',    query: 'arijit singh'   },
+    { label: ' Bollywood Hits',  query: 'bollywood hits' },
+    { label: ' Shreya Ghoshal',  query: 'shreya ghoshal' },
+    { label: ' Atif Aslam',      query: 'atif aslam'     },
+    { label: ' AR Rahman',       query: 'ar rahman'      },
+    { label: ' Romantic',        query: 'romantic hindi' }
   ];
 
   constructor(public songsService: SongsService) {}

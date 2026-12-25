@@ -1,72 +1,64 @@
 <div class="favorites-page">
+  @let songs = favorites();
 
-  <!-- Header -->
-  <div class="favorites-header">
+  <header class="favorites-header">
     <div class="favorites-header-left">
       <h1 class="favorites-title">Mis <span class="gold">Favoritos</span></h1>
       <p class="favorites-subtitle">
-        {{ favorites().length }} canción{{ favorites().length !== 1 ? 'es' : '' }} guardada{{ favorites().length !== 1 ? 's' : '' }}
+        {{ songs.length }} {{ songs.length === 1 ? 'canción guardada' : 'canciones guardadas' }}
       </p>
     </div>
-    @if (favorites().length > 0) {
-      <button class="btn-clear" (click)="clearAll()">🗑 Limpiar todo</button>
+    @if (songs.length > 0) {
+      <button type="button" class="btn-clear" (click)="clearAll()">
+        <span aria-hidden="true">🗑</span> Limpiar todo
+      </button>
+    }
+  </header>
+
+  <div aria-live="polite">
+    @if (successMsg()) {
+      <div class="success-msg"><span aria-hidden="true">✅</span> {{ successMsg() }}</div>
     }
   </div>
 
-  <!-- Mensaje -->
-  @if (successMsg()) {
-    <div class="success-msg">✅ {{ successMsg() }}</div>
-  }
+  @if (songs.length > 0) {
+    <ul class="favorites-grid">
+      @for (song of songs; track song.id) {
+        <li class="fav-card">
+          <a class="fav-card-image" [routerLink]="['/songs', song.id]" tabindex="-1" aria-hidden="true">
+            <img [src]="songsService.getImageUrl(song)" alt="" loading="lazy" (error)="onImgError($event)" />
+            <div class="fav-card-overlay">
+              <div class="play-btn">▶</div>
+            </div>
+          </a>
 
-  <!-- Lista vacía -->
-  @if (favorites().length === 0) {
+          <div class="fav-card-info">
+            <h2 class="fav-song-name">
+              <a [routerLink]="['/songs', song.id]">{{ song.name }}</a>
+            </h2>
+            <p class="fav-song-artist">{{ song.artistName }}</p>
+            <p class="fav-song-meta">{{ song.albumName }} · {{ song.year }}</p>
+          </div>
+
+          <div class="fav-card-footer">
+            <span class="fav-duration">{{ songsService.formatDuration(song.duration) }}</span>
+            <div class="fav-card-btns">
+              <a class="yt-btn" [href]="songsService.getYouTubeUrl(song)" target="_blank" rel="noopener noreferrer"
+                 [attr.aria-label]="'Ver ' + song.name + ' en YouTube'">▶ YouTube</a>
+              <button type="button" class="remove-btn" title="Quitar de favoritos"
+                      [attr.aria-label]="'Quitar ' + song.name + ' de favoritos'"
+                      (click)="removeFavorite(song.id)">✕</button>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
     <div class="empty-state">
-      <div class="empty-icon">🎵</div>
+      <div class="empty-icon" aria-hidden="true">🎵</div>
       <h2>Aún no tienes favoritos</h2>
       <p>Explora las canciones y añade las que más te gusten</p>
       <a routerLink="/songs" class="btn-explore">Explorar canciones</a>
     </div>
   }
-
-  <!-- Grid de favoritos -->
-  @if (favorites().length > 0) {
-    <div class="favorites-grid">
-      @for (song of favorites(); track song.id) {
-        <div class="fav-card">
-
-          <div class="fav-card-image" [routerLink]="['/songs', song.id]">
-            <img
-              [src]="songsService.getImageUrl(song)"
-              [alt]="song.name"
-              (error)="onImgError($event)"
-            />
-            <div class="fav-card-overlay">
-              <div class="play-btn">▶</div>
-            </div>
-          </div>
-
-          <div class="fav-card-info">
-            <h3 class="fav-song-name" [routerLink]="['/songs', song.id]">{{ song.name }}</h3>
-            <p class="fav-song-artist">{{ song.artistName }}</p>
-            <p class="fav-song-meta">{{ song.albumName }} · {{ song.year }}</p>
-          </div>
-
-          <div class="fav-card-footer" (click)="$event.stopPropagation()">
-            <span class="fav-duration">{{ songsService.formatDuration(song.duration) }}</span>
-            <div class="fav-card-btns">
-
-                <a [href]="songsService.getYouTubeUrl(song)" target="_blank" class="yt-btn">▶ YouTube</a>
-              <button
-                class="remove-btn"
-                (click)="removeFavorite(song.id)"
-                title="Quitar de favoritos"
-              >✕</button>
-            </div>
-          </div>
-
-        </div>
-      }
-    </div>
-  }
-
 </div>

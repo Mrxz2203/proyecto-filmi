@@ -97,11 +97,13 @@
   &:hover { opacity: 0.85; }
 }
 
-// Grid
 .favorites-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 1.25rem;
+  list-style: none; // ahora es un <ul>
+  margin: 0;
+  padding: 0;
 }
 
 .fav-card {
@@ -109,9 +111,10 @@
   border: 0.5px solid var(--card-border);
   border-radius: 12px;
   overflow: hidden;
-  transition: all 0.25s;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 
-  &:hover {
+  &:hover,
+  &:focus-within { // mismo efecto al navegar con teclado
     transform: translateY(-3px);
     border-color: rgba(245, 166, 35, 0.3);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
@@ -119,10 +122,10 @@
 }
 
 .fav-card-image {
+  display: block; // ahora es un <a>
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  cursor: pointer;
 
   img {
     width: 100%;
@@ -166,21 +169,25 @@
 }
 
 .fav-card-info {
-  padding: 10px 12px 6px;
-  cursor: pointer;
+  padding: 10px 12px 6px; // sin cursor: pointer, no todo es clickeable
 }
 
 .fav-song-name {
   font-size: 13px;
   font-weight: 500;
   color: var(--text);
+  margin: 0 0 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 3px;
-  cursor: pointer;
 
-  &:hover { color: var(--gold); }
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover { color: var(--gold); }
+    &:focus-visible { outline-offset: -2px; } // evita que se recorte el foco
+  }
 }
 
 .fav-song-artist {
@@ -248,4 +255,25 @@
 
 @media (max-width: 768px) {
   .favorites-header { flex-direction: column; align-items: flex-start; }
+}
+
+.btn-clear,
+.remove-btn { cursor: pointer; }
+
+.btn-clear,
+.btn-explore,
+.yt-btn,
+.remove-btn,
+.fav-song-name a {
+  &:focus-visible { outline: 2px solid var(--gold); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fav-card,
+  .fav-card-image img,
+  .fav-card-overlay { transition: none; }
+
+  .fav-card:hover,
+  .fav-card:focus-within,
+  .fav-card:hover .fav-card-image img { transform: none; }
 }
